@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>The Code for Society – Advocacy Project</title>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+
+
+
+<style>
+
+:root{
+
+    --main-color:#4a4a4a; /* Slightly darker grey for a richer, modern feel */
+
+    --secondary-color:#6c757d; /* Darker secondary text */
+
+    --bg-color:#f8f9fa; /* Light grey background for sections */
+
+    --white:#fff;
+
+    --shadow: 0 .4rem 1.5rem rgba(0,0,0,.15); /* Stronger shadow for depth */
+
+    --border-radius:95% 4% 97% 5%/4% 94% 3% 95%;
+
+    --border-radius-hover:4% 95% 6% 95%/95% 4% 92% 5%;
+
+    --border:.2rem solid var(--main-color);
+
+    --border-hover:.2rem dashed var(--main-color);
+
+}
+
+
+
+*{
+
+    font-family: 'Poppins', sans-serif;
+
+    margin:0; padding:0;
+
+    box-sizing: border-box;
+
+    outline: none; border:none;
+
+    text-decoration: none;
+
+    text-transform: capitalize;
+
+    transition: all .4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Smoother transition for better hover effects */
+
+}
+
+
+
+html{
+
+    font-size: 62.5%;
+
+    overflow-x: hidden;
+
+    scroll-padding-top: 7rem;
+
+    scroll-behavior: smooth;
+
+    background: var(--white);
+
+}
+
+
+
+/* --- SCROLL ANIMATION INITIAL STATE --- */
+
+/* Apply to all main sections to set up the fade-in animation */
+
+.home, .about, .menu, .book, .album, .footer {
+
+    opacity: 0;
+
+    transform: translateY(50px); /* Start slightly off-screen below */
+
+    transition: opacity 1s cubic-bezier(0.68, -0.55, 0.265, 1.55), transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+}
+
+
+
+/* --- SCROLL ANIMATION FINAL STATE --- */
+
+.home.active, .about.active, .menu.active, .book.active, .album.active, .footer.active {
+
+    opacity: 1;
+
+    transform: translateY(0); /* Move back to normal position */
+
+}
+
+
+
+section{
+
+    padding:2rem 9%;
+
+    position: relative;
+
+    background: var(--bg-color); /* Light background for separation */
+
+}
+
+/* Make home section background white to match header/footer default */
+
+.home, .footer { 
+
+    background: var(--white); 
+
+}
+
+
+
+.bg-image {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    /* Added subtle darkening overlay to make text pop */
+
+    filter: brightness(0.85); 
+
+}
+
+
+
+.heading{
+
+    font-size: 9rem;
+
+    text-transform: uppercase;
+
+    color:transparent;
+
+    -webkit-text-stroke: .05rem var(--main-color);
+
+    letter-spacing: .2rem;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    position: relative;
+
+    margin-bottom: 5rem; /* Add spacing below heading */
+
+}
+
+
+
+.heading span{
+
+    position: absolute;
+
+    top:50%; left:50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    color:var(--main-color);
+
+    font-size: 3rem;
+
+}
+
+
+
+.btn{
+
+    display: inline-block;
+
+    padding:1rem 2rem; /* Increased button size */
+
+    border-radius: var(--border-radius);
+
+    color:var(--main-color);
+
+    background: none;
+
+    border:var(--border);
+
+    cursor: pointer;
+
+    margin-top: 1rem;
+
+    font-size: 1.8rem; /* Slightly larger text */
+
+    box-shadow: 0 .2rem .5rem rgba(0,0,0,.1); /* Soft shadow */
+
+}
+
+
+
+.btn:hover{
+
+    border-radius: var(--border-radius-hover);
+
+    border:var(--border-hover);
+
+    background: var(--main-color);
+
+    color: var(--white);
+
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.3); /* Stronger hover shadow */
+
+}
+
+
+
+.header{
+
+    position: fixed;
+
+    top:0; left: 0; right: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 1000;
+
+    background:var(--white);
+
+    box-shadow: var(--shadow); /* Used shadow variable */
+
+    padding:2rem 9%;
+
+}
+
+
+
+.header .logo{
+
+    color:var(--main-color);
+
+    font-size: 2.5rem; /* Slightly larger logo */
+
+    font-weight: 700;
+
+}
+
+
+
+.header .logo i{
+
+    padding-left: .5rem;
+
+    color: var(--main-color); /* Ensure icon color is right */
+
+}
+
+
+
+.header .navbar a{
+
+    margin:0 1rem;
+
+    font-size: 1.7rem;
+
+    color:var(--secondary-color);
+
+    position: relative;
+
+}
+
+
+
+.header .navbar a::after {
+
+    content: '';
+
+    position: absolute;
+
+    bottom: -5px;
+
+    left: 0;
+
+    width: 0%;
+
+    height: 2px;
+
+    background: var(--main-color);
+
+    transition: width 0.3s linear;
+
+}
+
+
+
+.header .navbar a:hover::after {
+
+    width: 100%;
+
+}
+
+
+
+.header .btn{
+
+    margin-top: 0;
+
+}
+
+
+
+#menu-btn{
+
+    font-size: 3rem;
+
+    color:var(--main-color);
+
+    cursor: pointer;
+
+    display: none;
+
+}
+
+
+
+.home{
+
+    min-height: 100vh;
+
+    padding-top: 12rem;
+
+}
+
+
+
+.home .row{
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap:1.5rem;
+
+}
+
+
+
+.home .row .content{
+
+    flex:1 1 42rem;
+
+}
+
+
+
+.home .row .image{
+
+    flex:1 1 42rem;
+
+    padding-top: 10rem;
+
+    text-align: center;
+
+}
+
+
+
+.home .row .image img{
+
+    height:35rem;
+
+    animation: float 4s linear infinite;
+
+    border-radius: var(--border-radius); /* Applied style to image */
+
+    box-shadow: var(--shadow);
+
+}
+
+
+
+@keyframes float{
+
+    0%, 100%{
+
+        transform: translateY(0rem);
+
+    }
+
+    50%{
+
+        transform: translateY(-7rem);
+
+    }
+
+}
+
+
+
+.home .row .content h3{
+
+    font-size: 7.5rem; /* Larger heading */
+
+    color:var(--main-color);
+
+    text-transform: uppercase;
+
+    line-height: 1.1;
+
+}
+
+.home .row .content h1{
+
+    font-size: 3rem; /* Subheading size */
+
+    color:var(--secondary-color);
+
+    margin-top: 1rem;
+
+}
+
+
+
+/* Styled the home-notes div to be cleaner and use CSS variables where possible */
+
+.home .home-notes{
+
+    /* Moved inline styles to class and variables */
+
+    background: rgba(255,255,255,0.85) !important; 
+
+    padding:1.5rem 2rem !important;
+
+    border-radius:20px !important;
+
+    border:2px solid var(--main-color) !important;
+
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,0.2); /* Added shadow for lift */
+
+    max-width:55rem !important;
+
+    font-size:1.6rem !important;
+
+    color:var(--main-color) !important;
+
+    line-height:1.7 !important;
+
+    text-transform: none !important; /* Keep note text in natural case */
+
+}
+
+
+
+.about .row{
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap:1.5rem;
+
+}
+
+
+
+.about .row .image{
+
+    flex:1 1 42rem;
+
+}
+
+
+
+.about .row .image img{
+
+    width: 100%;
+
+    animation:aboutImage 4s linear infinite;
+
+    box-shadow: var(--shadow); /* Added shadow to about image */
+
+}
+
+
+
+@keyframes aboutImage {
+
+    0%, 100%{
+
+        transform: scale(.9);
+
+        border-radius: var(--border-radius-hover);
+
+    }
+
+    50%{
+
+        transform: scale(.8);
+
+        border-radius: var(--border-radius);
+
+    }
+
+}
+
+
+
+.about .row .content{
+
+    flex:1 1 42rem;
+
+}
+
+
+
+.about{
+
+    min-height: 100vh;
+
+    padding-top: 12rem;
+
+}   
+
+
+
+.about .row .content .title{
+
+    color:var(--main-color);
+
+    font-size: 3.5rem;
+
+    line-height: 1.8;
+
+}
+
+
+
+.about .row .content p{
+
+    color:var(--secondary-color);
+
+    font-size: 1.6rem;
+
+    line-height: 1.8;
+
+    padding:1rem 0;
+
+}
+
+
+
+.about .row .content .icons-container{
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap:1rem;
+
+    padding-top: 3rem;
+
+}
+
+
+
+.about .row .content .icons-container .icons{
+
+    flex:1 1 15rem;
+
+    padding:2rem; /* Increased padding */
+
+    text-align: center;
+
+    border:var(--border);
+
+    border-radius: var(--border-radius);
+
+    background: var(--white); /* White background for icon boxes */
+
+    box-shadow: 0 .3rem 1rem rgba(0,0,0,.1);
+
+}
+
+
+
+.about .row .content .icons-container .icons:hover{
+
+    border-radius: var(--border-radius-hover);
+
+    border:var(--border-hover);
+
+    transform: translateY(-5px); /* Lift effect on hover */
+
+}
+
+
+
+.about .row .content .icons-container .icons img{
+
+    height: 5rem;
+
+}
+
+
+
+.about .row .content .icons-container .icons h3{
+
+    font-size: 1.8rem; /* Slightly larger heading */
+
+    padding-top: 1rem;
+
+    color:var(--main-color);
+
+}
+
+
+
+/* Added style for the new detail paragraph */
+
+.about .row .content .icons-container .icons p{
+
+    font-size: 1.4rem; /* Adjusted font size */
+
+    color:var(--secondary-color);
+
+    line-height: 1.6;
+
+    padding-top: .5rem;
+
+    text-transform: none; 
+
+}
+
+
+
+.menu .box-container{
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap:2rem;
+
+    justify-content: center;
+
+}
+
+
+
+.menu .box-container .box{
+
+    flex:1 1 42rem;
+
+    padding:2rem;
+
+    border:var(--border);
+
+    border-radius: var(--border-radius);
+
+    display: flex;
+
+    align-items: center;
+
+    gap:1.5rem;
+
+    margin-left: 6rem;
+
+    background: var(--white); /* White background for clarity */
+
+    box-shadow: 0 .3rem 1rem rgba(0,0,0,.1);
+
+}
+
+
+
+.menu .box-container .box:hover{
+
+    border:var(--border-hover);
+
+    border-radius: var(--border-radius-hover);
+
+    transform: translateX(-10px); /* Slide effect on hover */
+
+}
+
+
+
+.menu .box-container .box img{
+
+    height: 8rem;
+
+    margin-left: -6rem;
+
+}
+
+
+
+.menu .box-container .box .content h3{
+
+    font-size: 2.4rem; /* Larger heading */
+
+    color:var(--main-color);
+
+    line-height: 1.8;
+
+}
+
+
+
+.menu .box-container .box .content p{
+
+    font-size: 1.6rem;
+
+    color:var(--secondary-color);
+
+    line-height: 1.8;
+
+    padding:1rem 0;
+
+}
+
+
+
+.menu .box-container .box .content span{
+
+    font-size: 2rem;
+
+    color:var(--main-color);
+
+    line-height: 1.8;
+
+}
+
+
+
+.book form{
+
+    margin:0 auto 2rem auto;
+
+    max-width: 70rem; /* Slightly wider form */
+
+    border-radius: var(--border-radius-hover);
+
+    padding:4rem; /* More padding */
+
+    border:var(--border);
+
+    background: var(--white);
+
+    box-shadow: var(--shadow); /* Added shadow to form */
+
+}
+
+
+
+.book form .box{
+
+    width:100%;
+
+    padding:1.2rem 1.5rem; /* Increased padding */
+
+    border-radius: .5rem;
+
+    font-size: 1.7rem;
+
+    background: var(--bg-color); /* Light background for input */
+
+    text-transform: none;
+
+    color:var(--main-color);
+
+    border:.1rem solid var(--secondary-color); /* Lighter border for input */
+
+    margin:.8rem 0;
+
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Subtle inner shadow */
+
+}
+
+
+
+.book form .box:focus{
+
+    border-color: var(--main-color);
+
+    border:var(--border-hover);
+
+    background: var(--white);
+
+}
+
+
+
+.book form textarea{
+
+    height:15rem;
+
+    resize: none;
+
+}
+
+
+
+/* Album section styling */
+
+.album-container .album-box{
+
+    padding: 2rem;
+
+    border: 2px solid var(--main-color);
+
+    border-radius: 25px !important;
+
+    background: var(--white);
+
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,0.1);
+
+}
+
+
+
+.footer {
+
+    padding-bottom: 0; /* Adjust padding for credit section */
+
+}
+
+
+
+.footer .box-container{
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr)); /* Wider columns */
+
+    gap:2rem; /* More gap */
+
+    padding-bottom: 3rem;
+
+}
+
+
+
+.footer .box-container .box h3{
+
+    font-size: 2.8rem; /* Larger footer headings */
+
+    padding:1.5rem 0;
+
+    color:var(--main-color);
+
+}
+
+
+
+.footer .box-container .box a{
+
+    display: block;
+
+    font-size: 1.6rem;
+
+    padding:1rem 0;
+
+    color:var(--secondary-color);
+
+}
+
+
+
+.footer .box-container .box a i{
+
+    padding-right: 1rem;
+
+    color: var(--main-color); /* Color the icons */
+
+}
+
+
+
+.footer .box-container .box a:hover {
+
+    color: var(--main-color);
+
+    transform: translateX(10px);
+
+}
+
+
+
+.footer .box-container .box a:hover i{
+
+    padding-right: 2rem;
+
+}
+
+
+
+.footer .credit{
+
+    text-align: center;
+
+    font-size: 1.8rem;
+
+    padding:2rem 1rem;
+
+    margin-top: 1rem;
+
+    color:var(--main-color);
+
+    border-top: .1rem solid rgba(0,0,0,.1);
+
+    background: var(--bg-color); /* Different background for credit */
+
+}
+
+
+
+.footer .credit span{
+
+    color: var(--main-color);
+
+}
+
+
+
+/* media queries */
+
+@media(max-width:991px){
+
+    html{ font-size: 55%; }
+
+    .header{ padding:2rem; }
+
+    section{ padding:2rem; }
+
+    .heading{ font-size: 7rem; }
+
+}
+
+
+
+@media(max-width:768px){
+
+    .heading{ font-size: 5rem; }
+
+    .heading span{ font-size: 2rem; }
+
+    #menu-btn{ display: initial; }
+
+    #menu-btn.fa-times{ transform:rotate(180deg); }
+
+    .header .navbar{
+
+        position: absolute;
+
+        top:99%; left:0; right:0;
+
+        background:var(--white);
+
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+
+        box-shadow: var(--shadow);
+
+    }
+
+    .header .navbar.active{
+
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+
+    }
+
+    .header .navbar a{
+
+        display: block;
+
+        font-size: 2.2rem;
+
+        margin:0;
+
+        padding:1.5rem 2rem;
+
+    }
+
+    .home{ text-align: center; }
+
+    .home .row .content h3{ font-size: 4rem; }
+
+    .menu .box-container .box{ margin-left: 0; margin-top: 6rem; flex-flow: column; text-align: center; }
+
+    .menu .box-container .box img{ margin-left: 0; margin-top: -6rem; }
+
+}
+
+
+
+@media(max-width:450px){
+
+    html{ font-size: 50%; }
+
+    .home .row .image img{ height: auto; width: 100%; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<header class="header">
+
+    <div id="menu-btn" class="fas fa-bars"></div>
+
+    <a href="#" class="logo"> The Code for Society <i class="fas fa-balance-scale"></i> </a>
+
+    <nav class="navbar">
+
+        <a href="#home">home</a>
+
+        <a href="#about">about</a>
+
+        <a href="#advocacy">advocacy</a>
+
+        <a href="#join">join</a>
+
+    </nav>
+
+    <a href="#join" class="btn">support</a>
+
+</header>
+
+
+
+<section class="home" id="home">
+
+    <img class="bg-image" src="https://image2url.com/images/1764833514683-8286aa49-1918-4938-aa94-40632b92c933.jpg" alt="Home Background">
+
+
+
+
+
+    <div class="row">
+
+        <div class="content">
+
+            <h3> Code for Society </h3>
+
+            <h1><i>Promoting Peace, Justice,<br>and Institutional Strength</i></h1>
+
+
+
+
+
+<div class="home-notes" style="
+
+    margin-top:2rem;
+
+    /* Removed inline styles handled by CSS class or variables in <style> block */
+
+    max-width:55rem;
+
+">
+
+    <b>
+
+   1. Peace Education & Awareness
+
+
+
+Code for Society aims to build a culture of peace by providing educational tools, informative campaigns, and community-based programs that teach people how to manage conflicts with empathy and mutual respect. By promoting peaceful communication and encouraging students, youth groups, and families to practice nonviolent actions, the organization helps reduce misunderstandings and prevent harmful behavior.
+
+    </b>
+
+</div>
+
+
+
+<br><br><br><br>
+
+
+
+            <br><br><br><br>
+
+            <div class="home-notes" style="
+
+    margin-top:2rem;
+
+    /* Removed inline styles handled by CSS class or variables in <style> block */
+
+    max-width:55rem;
+
+">
+
+    <b>
+
+    2. Justice and Fair Treatment Advocacy
+
+
+
+The initiative emphasizes the importance of justice as a foundation of a stable community. It promotes equal rights for all individuals, regardless of their background, beliefs, or status. Through educational sessions, digital campaigns, and information sharing, Code for Society helps people understand their rights and the importance of transparency in legal processes.
+
+</div>
+
+            
+
+        </div>
+
+
+
+        <div class="image">
+
+            <div class="home-notes" style="
+
+    margin-top:2rem;
+
+    /* Removed inline styles handled by CSS class or variables in <style> block */
+
+    max-width:55rem;
+
+">
+
+    <b>
+
+     3. Strengthening Institutions & Governance
+
+
+
+A strong society depends on institutions that are effective, trustworthy, and accountable. Code for Society supports initiatives that enhance the integrity of government services, local organizations, and community leadership. This includes promoting transparency, reducing corruption, improving decision-making processes, and encouraging responsible governance. By working with youth, organizations, and local communities, the program motivates people to participate in making institutions more resilient and reliable.
+
+    </b>
+
+</div>
+
+
+
+<br><br><br><br>
+
+
+
+            <br><br><br><br>
+
+            <img src="https://image2url.com/images/1764834005572-6d3bdca6-dcb1-43f5-8ef4-f54ca8482a36.jfif" class="main-home-image" alt="The Code for Society">
+
+            <div class="home-notes" style="
+
+    margin-top:2rem;
+
+    /* Removed inline styles handled by CSS class or variables in <style> block */
+
+    max-width:55rem;
+
+">
+
+    <b>
+
+    4. Community Engagement & Civic Participation
+
+
+
+The project encourages citizens to play an active role in shaping their communities by joining local activities, volunteering, and participating in public discussions. Civic engagement creates stronger relationships between the people and their leaders, making it easier to address societal challenges. Code for Society provides platforms, campaigns, and programs that motivate individuals—especially the youth—to become responsible contributors to community development.
+
+    </b>
+
+</div>
+
+
+
+<br><br><br><br>
+
+
+
+            <br><br><br><br>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="about" id="about">
+
+    <img class="bg-image" src="https://image2url.com/images/1764830751319-f62ea2a4-013a-4e8a-9de7-c997a424277c.jpg" alt="About Background">
+
+    <h1 class="heading"> about us </h1>
+
+
+
+    <div class="row">
+
+        <div class="image">
+
+            <img src="https://image2url.com/images/1765296419867-6ede9fd1-7bda-48e6-ab22-239959a97775.jpg" alt="about image">
+
+        </div>
+
+        <div class="content">
+
+            <h3 class="title"><small><i>Better governance. Safer communities. Fair treatment.</i></small></h3>
+
+            <p><b>
+
+                The Code for Society is a web-based advocacy project focused on promoting
+
+                peace, justice, and institutional strength. We use digital campaigns, educational
+
+                resources, and community initiatives to raise awareness, encourage civic participation,
+
+                and strengthen transparency and accountability in public institutions.
+
+            </b></p>
+
+
+
+            <div class="icons-container">
+
+                <div class="icons">
+
+                    <h3>Peace Education</h3>
+
+                    <p>Focuses on non-violent conflict resolution and dialogue, equipping communities with mediation skills to foster enduring harmony and prevent disputes.</p>
+
+                </div>
+
+                <div class="icons">
+
+                    <h3>Justice Awareness</h3>
+
+                    <p>Campaigns dedicated to demystifying the legal system, ensuring citizens know their rights, and providing resources for accessible legal aid and reporting mechanisms.</p>
+
+                </div>
+
+                <div class="icons">
+
+                    <h3>Institutional Strength</h3>
+
+                    <p>Programs designed to promote governmental transparency, combat corruption through digital tools, and advocate for strong, accountable public institutions.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="menu" id="advocacy">
+
+    <img class="bg-image" src="https://image2url.com/images/1764833514683-8286aa49-1918-4938-aa94-40632b92c933.jpg" alt="Advocacy Background">
+
+    <h1 class="heading"> advocacy programs </h1>
+
+
+
+    <div class="box-container">
+
+        <a href="https://gppac.net/what-we-do/peace-education/" target="_blank" class="box">
+
+            <img src="" alt="">
+
+            <div class="content">
+
+                <h3>Peace Education</h3>
+
+                <p>Community workshops, online courses, and resources that build nonviolent conflict resolution skills.</p>
+
+            </div>
+
+        </a>
+
+
+
+        <a href="https://socialjusticeresourcecenter.org/websites/justice/" target="_blank" class="box">
+
+            <img src="image/program-justice.png" alt="">
+
+            <div class="content">
+
+                <h3>Justice Awareness</h3>
+
+                <p>Campaigns and toolkits to help citizens understand rights, reporting mechanisms, and legal aid options.</p>
+
+            </div>
+
+        </a>
+
+
+
+        <a href="https://www.unescwa.org/sd-glossary/institutional-strength" target="_blank" class="box">
+
+          
+
+            <div class="content">
+
+                <h3>Institutional Strength</h3>
+
+                <p>Projects promoting transparency, anti-corruption education, and civic engagement with public bodies.</p>
+
+            </div>
+
+        </a>
+
+
+
+        <a href="https://www.unocha.org/publications/report/philippines/philippines-community-engagement-strategy" target="_blank" class="box">
+
+           
+
+            <div class="content">
+
+                <h3>Community Engagement</h3>
+
+                <p>Volunteer events, town-hall facilitation, and public dialogues that empower local communities.</p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<section class="book" id="join">
+
+    <img class="bg-image" src="https://image2url.com/images/1764833254810-1dc1fa42-7c5c-4c8e-a9cc-d1126f938842.png" alt="Join Background">
+
+    <section class="album" id="album">
+
+    <img class="bg-image" src="https://image2url.com/images/1764833514683-8286aa49-1918-4938-aa94-40632b92c933.jpg" alt="Album Background">
+
+
+
+    <h1 class="heading"> advocacy album </h1>
+
+
+
+    <div class="album-container" style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; margin-top:4rem;">
+
+
+
+        <div class="album-box" style="flex:1 1 40rem; max-width:40rem; text-align:center;">
+
+            <h2 style="font-size:2.5rem; color:#443; margin-bottom:1rem;">Peace Education</h2>
+
+            <img src="https://image2url.com/images/1765124169098-1f77189d-69e1-45df-9f18-21d1b41dab99.jpg" 
+
+                 style="width:100%; border:2px solid #443; border-radius:20px;">
+
+        </div>
+
+
+
+        <div class="album-box" style="flex:1 1 40rem; max-width:40rem; text-align:center;">
+
+            <h2 style="font-size:2.5rem; color:#443; margin-bottom:1rem;">Justice Awareness</h2>
+
+            <img src="https://image2url.com/images/1765123291965-bc053a97-b7f6-44f9-868d-1bf0ec89bc77.jpg" 
+
+                 style="width:100%; border:2px solid #443; border-radius:20px;">
+
+        </div>
+
+
+
+        <div class="album-box" style="flex:1 1 40rem; max-width:40rem; text-align:center;">
+
+            <h2 style="font-size:2.5rem; color:#443; margin-bottom:1rem;">Institutional Strength</h2>
+
+            <img src="https://image2url.com/images/1765123987776-ef1a6872-8b76-4b10-9660-f13e9c4bf867.jpg" 
+
+                 style="width:100%; border:2px solid #443; border-radius:20px;">
+
+        </div>
+
+
+
+        <div class="album-box" style="flex:1 1 40rem; max-width:40rem; text-align:center;">
+
+            <h2 style="font-size:2.5rem; color:#443; margin-bottom:1rem;">Community Engagement</h2>
+
+            <img src="https://image2url.com/images/1765124114722-07631796-47ce-42b4-86c8-82bce04a9bc4.jpg" 
+
+                 style="width:100%; border:2px solid #443; border-radius:20px;">
+
+        </div>
+
+
+
+    </div>
+
+</section>
+
+
+
+
+
+    <h1 class="heading"> join & report </h1>
+
+
+
+    <form id="joinForm">
+
+        <input type="text" name="user_name" placeholder="Enter your name" class="box" required>
+
+        <input type="email" name="user_email" placeholder="Enter your email" class="box" required>
+
+        <input type="number" name="user_number" placeholder="Enter your number" class="box" required>
+
+        <textarea name="message" placeholder="Tell us why you'd like to join or report an issue" class="box" required></textarea>
+
+        <input type="submit" value="Send Message" class="btn">
+
+    </form>
+
+</section>
+
+
+
+
+
+<section class="footer">
+
+    <center>
+
+        <div class="icons-container">
+
+            <div class="icons">
+
+                <img src="https://image2url.com/images/1764826766225-8010a1a1-0a92-4e7b-841c-fe7c611df2c0.jfif" alt="logo" width="100" height="100">
+
+            </div>
+
+        </div>
+
+
+
+        <div class="box-container">
+
+            <div class="box">
+
+                <h3>Contact & Support</h3>
+
+                <a href="#"> <i class="fas fa-phone"></i>+639-456-1234</a>
+
+                <a href="#"> <i class="fas fas fa-envelope"></i>codeforsociety@gmail.com </a>
+
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Olongapo City, Zambales </a>
+
+            </div>
+
+        </div>
+
+    </center>
+
+    <div class="credit"> created by <span>The Code for Society</span> | Jeff/Resha/Danniel/Rafael and Carl John </div>
+
+</section>
+
+
+
+<script>
+
+let menu = document.querySelector('#menu-btn');
+
+let navbar = document.querySelector('.navbar');
+
+
+
+if(menu){
+
+    menu.onclick = () =>{
+
+        menu.classList.toggle('fa-times');
+
+        navbar.classList.toggle('active');
+
+    }
+
+}
+
+
+
+window.onscroll = () =>{
+
+    if(menu) menu.classList.remove('fa-times');
+
+    if(navbar) navbar.classList.remove('active');
+
+};
+
+
+
+// --- Fade-in Scroll Animation Logic (Intersection Observer) ---
+
+// Select all sections that need to be observed for animation
+
+const sections = document.querySelectorAll('.home, .about, .menu, .book, .album, .footer');
+
+
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        // The home section should be active by default if it's the first thing seen
+
+        if (entry.target.id === 'home' && entry.isIntersecting) {
+
+             entry.target.classList.add('active');
+
+             observer.unobserve(entry.target); // Stop observing home immediately
+
+             return;
+
+        }
+
+
+
+        if (entry.isIntersecting) {
+
+            // When the element is in the viewport, add the 'active' class
+
+            entry.target.classList.add('active');
+
+            // Stop observing once animated
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+
+    rootMargin: '0px', 
+
+    threshold: 0.1 // Trigger when 10% of the element is visible
+
+});
+
+
+
+// Attach the observer to each section
+
+sections.forEach(section => {
+
+    observer.observe(section);
+
+});
+
+
+
+</script>
+
+
+
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<script type="text/javascript">
+
+   (function(){
+
+       emailjs.init("5K2FIhJHJyudPZS1y"); // <-- Your Public Key goes here
+
+   })();
+
+
+
+   document.getElementById('joinForm').addEventListener('submit', function(event) {
+
+       event.preventDefault(); // prevent default submission
+
+       
+
+       emailjs.sendForm('service_en7iucv', 'template_759m4e5', this)
+
+           .then(function() {
+
+               alert('Message sent successfully!');
+
+           }, function(error) {
+
+               alert('Failed to send message. Please try again.');
+
+               console.log('FAILED...', error);
+
+           });
+
+
+
+       this.reset(); // clear the form
+
+   });
+
+</script>
+
+</body>
+
+</html>
